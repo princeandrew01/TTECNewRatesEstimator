@@ -13,12 +13,13 @@
     <div><h1>TTEC Bill Estimator</h1><p>Compare your current bill with the proposed rate increase</p></div>
     <label class="toggle"><input type="checkbox" id="darkToggle"> Dark mode</label>
   </div>
-  <nav><a href="index.html">By Usage</a><a href="amount.html">By Amount</a><a href="rates.html">Rates</a><a class="active" href="examples.html">Examples</a></nav>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <nav id="nav"><a href="index.html">By Usage</a><a href="amount.html">By Amount</a><a href="rates.html">Rates</a><a class="active" href="examples.html">Examples</a></nav>
 </div></header>
 <main>
   <section class="card">
     <h2>Typical increases</h2>
-    <table id="t"></table>
+    <div class="tablewrap"><table id="t"></table></div>
     <p class="note">Starts at 1,500 units and goes up in steps of 500. Totals include customer charge, tax and any rebate.</p>
   </section>
 </main>

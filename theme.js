@@ -6,6 +6,13 @@
   document.documentElement.dataset.theme = dark ? "dark" : "light";
 
   document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("menuBtn"), nav = document.getElementById("nav");
+    if (btn && nav) {
+      btn.addEventListener("click", function () {
+        const open = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open);
+      });
+    }
     const box = document.getElementById("darkToggle");
     if (!box) return;
     box.checked = dark;

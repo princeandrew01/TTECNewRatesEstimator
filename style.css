@@ -73,3 +73,42 @@ footer a { color:var(--old); }
 .fields input[type=number] { max-width:none; }
 .stat.est .v { color:var(--ink); }
 .stat .warn { color:var(--new); }
+
+/* ---------- Mobile ---------- */
+html { -webkit-text-size-adjust:100%; }
+.panel, .card { overflow-x:auto; }
+.tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+input[type=number] { font-size:max(16px,1.4rem); } /* >=16px stops iOS zooming on focus */
+
+@media (max-width:600px) {
+  header { padding:14px 14px 12px; }
+  header h1 { font-size:1.15rem; }
+  header p { font-size:.8rem; }
+  nav { margin:12px -14px 0; padding:0 14px 2px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+  nav::-webkit-scrollbar { display:none; }
+  nav a { padding:6px 12px; font-size:.88rem; flex:0 0 auto; }
+  main { padding:14px 12px 28px; }
+  .card { padding:14px; border-radius:12px; margin-bottom:14px; }
+  h2 { font-size:1rem; }
+  input[type=number] { max-width:none; width:100%; }
+  .stat { padding:10px; }
+  .stat .v { font-size:1.6rem; }
+  .panel { padding:10px; }
+  table { font-size:.82rem; }
+  th, td { padding:5px 4px; }
+  th { font-size:.7rem; }
+  tr.total td { font-size:.95rem; }
+  footer { padding:0 14px 24px; font-size:.8rem; }
+}
+
+/* ---------- Collapsible nav (mobile) ---------- */
+.menu { display:none; }
+@media (max-width:600px) {
+  .menu { display:inline-flex; align-items:center; gap:10px; margin-top:12px; padding:8px 14px; border:1px solid rgba(255,255,255,.3); border-radius:999px; background:rgba(255,255,255,.1); color:#fff; font:inherit; font-size:.9rem; cursor:pointer; }
+  .menu .bars, .menu .bars::before, .menu .bars::after { display:block; width:16px; height:2px; background:#fff; border-radius:2px; position:relative; }
+  .menu .bars::before, .menu .bars::after { content:""; position:absolute; left:0; }
+  .menu .bars::before { top:-5px; } .menu .bars::after { top:5px; }
+  nav { display:none; flex-direction:column; gap:4px; margin:10px 0 0; padding:0; overflow:visible; white-space:normal; }
+  nav.open { display:flex; }
+  nav a { padding:10px 14px; border-radius:10px; font-size:.95rem; }
+}
