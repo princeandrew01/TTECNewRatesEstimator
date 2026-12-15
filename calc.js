@@ -1,27 +1,4 @@
-// Shared rate configuration and calculation logic.
-// Edit the numbers here and both pages update.
-const CONFIG = {
-  customerCharge: 6.0,
-  taxRate: 0.125,
-  rebateThreshold: 300, // bill (after tax) must be under this to get the rebate
-  rebateRate: 0.35,
-  // size = units in this tier (null = everything after), rate = $ per unit
-  current: [
-    { size: 400, rate: 0.26 },
-    { size: 600, rate: 0.32 },
-    { size: null, rate: 0.37 },
-  ],
-  proposed: [
-    { size: 400, rate: 0.26 },
-    { size: 600, rate: 0.32 },
-    { size: 1000, rate: 0.37 },
-    { size: 700, rate: 0.85 },
-    { size: 300, rate: 1.0 },
-    { size: 500, rate: 1.2 },
-    { size: 2500, rate: 1.4 },
-    { size: null, rate: 1.7 },
-  ],
-};
+// Calculation logic. All rates live in config.js.
 
 // Work in cents to avoid floating point drift.
 const toCents = (n) => Math.round(n * 100);
@@ -62,4 +39,4 @@ function tierLabel(t) {
   return t.to === null ? `Over ${t.from.toLocaleString()}` : `${t.from.toLocaleString()} – ${t.to.toLocaleString()}`;
 }
 
-if (typeof module !== "undefined") module.exports = { CONFIG, calcOld, calcNew, calculate, fmt };
+if (typeof module !== "undefined") module.exports = { calcOld, calcNew, calculate, fmt };
