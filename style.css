@@ -1,0 +1,65 @@
+:root {
+  --bg:#eef1f6; --card:#ffffff; --ink:#18212f; --muted:#6a7587; --line:#e3e8ef; --soft:#f6f8fb;
+  --old:#2563eb; --new:#d9480f; --good:#067647;
+  --hdr1:#1b2a41; --hdr2:#2f4a73; --shadow:0 1px 2px rgba(16,24,40,.06), 0 4px 14px rgba(16,24,40,.06);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg:#0e131b; --card:#171e29; --ink:#e7ecf3; --muted:#92a0b4; --line:#273142; --soft:#1c2533;
+  --old:#6ea0ff; --new:#ff8a52; --good:#4ade80;
+  --hdr1:#0a0f16; --hdr2:#1a2740; --shadow:0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; transition:background .2s,color .2s; }
+
+header { background:linear-gradient(135deg,var(--hdr1),var(--hdr2)); color:#fff; padding:20px; }
+.in, main { max-width:1000px; margin:0 auto; }
+.bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+header h1 { margin:0; font-size:1.4rem; letter-spacing:-.01em; }
+header p { margin:2px 0 0; color:#b9c6da; font-size:.9rem; }
+nav { margin-top:14px; display:flex; gap:6px; }
+nav a { color:#d3deee; text-decoration:none; padding:6px 14px; border-radius:999px; font-size:.92rem; }
+nav a:hover { background:rgba(255,255,255,.12); }
+nav a.active { background:#fff; color:#18212f; font-weight:600; }
+
+.toggle { display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:.9rem; color:#d3deee; user-select:none; }
+.toggle input { width:17px; height:17px; accent-color:#6ea0ff; cursor:pointer; }
+
+main { padding:22px 20px 40px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:20px; box-shadow:var(--shadow); transition:background .2s,border-color .2s; }
+h2 { margin:0 0 14px; font-size:1.1rem; }
+h3 { margin:0 0 10px; font-size:.95rem; text-transform:uppercase; letter-spacing:.05em; }
+.old h3 { color:var(--old); } .new h3 { color:var(--new); }
+
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch; }
+@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+
+label { display:block; font-weight:600; margin-bottom:6px; }
+input[type=number] { font-size:1.4rem; padding:10px 14px; border:2px solid var(--line); border-radius:10px; width:100%; max-width:280px; background:var(--soft); color:var(--ink); transition:border-color .15s,box-shadow .15s; }
+input[type=number]:focus { outline:none; border-color:var(--old); box-shadow:0 0 0 3px color-mix(in srgb,var(--old) 25%,transparent); }
+
+/* results area: always visible, greyed out until a usage is entered */
+#out { margin-top:20px; transition:opacity .2s, filter .2s; }
+#out.disabled { opacity:.45; filter:grayscale(1); pointer-events:none; user-select:none; }
+.results { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+@media (max-width:600px) { .results { grid-template-columns:1fr; } }
+.stat { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; }
+.stat .l { color:var(--muted); font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+.stat .v { font-size:1.9rem; font-weight:700; line-height:1.2; }
+.stat .s { color:var(--muted); font-size:.85rem; min-height:1.3em; }
+.stat.old .v { color:var(--old); } .stat.new .v { color:var(--new); } .stat.inc .v { color:var(--new); }
+
+/* breakdown: tier rows on top, summary + total pinned to the bottom so both sides line up */
+.panel { display:flex; flex-direction:column; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.panel .sum { margin-top:auto; padding-top:10px; }
+table { width:100%; border-collapse:collapse; font-size:.92rem; font-variant-numeric:tabular-nums; }
+th, td { padding:6px 8px; text-align:right; border-bottom:1px solid var(--line); }
+th:first-child, td:first-child { text-align:left; }
+th { color:var(--muted); font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; }
+tr.zero td { color:var(--muted); opacity:.55; }
+tr.rebate td { color:var(--good); }
+tr.total td { font-weight:700; font-size:1.05rem; border-top:2px solid var(--ink); border-bottom:none; padding-top:9px; }
+.sum tr:last-child td { border-bottom:none; }
+
+.note { color:var(--muted); font-size:.85rem; margin:12px 0 0; }

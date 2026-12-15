@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTEC Bill Estimator – Examples</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="in">
+  <div class="bar">
+    <div><h1>TTEC Bill Estimator</h1><p>Compare your current bill with the proposed rate increase</p></div>
+    <label class="toggle"><input type="checkbox" id="darkToggle"> Dark mode</label>
+  </div>
+  <nav><a href="index.html">Calculator</a><a href="rates.html">Rates</a><a class="active" href="examples.html">Examples</a></nav>
+</div></header>
+<main>
+  <section class="card">
+    <h2>Typical increases</h2>
+    <table id="t"></table>
+    <p class="note">Starts at 1,500 units and goes up in steps of 500. Totals include customer charge, tax and any rebate.</p>
+  </section>
+</main>
+<script src="calc.js"></script>
+<script>
+const START = 1500, STEP = 500, END = 10000;
+let html = "<tr><th>Usage</th><th>Current</th><th>New</th><th>Increase ($)</th><th>Increase (%)</th></tr>";
+for (let u = START; u <= END; u += STEP) {
+  const o = calcOld(u), n = calcNew(u);
+  html += `<tr><td>${u.toLocaleString()}</td><td>${fmt(o.total)}</td><td>${fmt(n.total)}</td><td>+${fmt(n.total - o.total)}</td><td>${((n.total - o.total) / o.total * 100).toFixed(1)}%</td></tr>`;
+}
+document.getElementById("t").innerHTML = html;
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTEC Bill Estimator</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="in">
+  <div class="bar">
+    <div><h1>TTEC Bill Estimator</h1><p>Compare your current bill with the proposed rate increase</p></div>
+    <label class="toggle"><input type="checkbox" id="darkToggle"> Dark mode</label>
+  </div>
+  <nav><a class="active" href="index.html">Calculator</a><a href="rates.html">Rates</a><a href="examples.html">Examples</a></nav>
+</div></header>
+<main>
+  <section class="card">
+    <h2>Enter your consumption</h2>
+    <label for="usage">Usage (units / kWh)</label>
+    <input id="usage" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 2000" autofocus>
+
+    <div id="out" class="disabled">
+      <div class="results">
+        <div class="stat old"><div class="l">Current bill</div><div class="v" id="rOld">$0.00</div><div class="s">&nbsp;</div></div>
+        <div class="stat new"><div class="l">New bill</div><div class="v" id="rNew">$0.00</div><div class="s">&nbsp;</div></div>
+        <div class="stat inc"><div class="l">Increase</div><div class="v" id="rPct">0.0%</div><div class="s" id="rDiff">&nbsp;</div></div>
+      </div>
+      <div class="grid" style="margin-top:18px">
+        <div class="old"><h3>Current rates</h3><div class="panel" id="bOld"></div></div>
+        <div class="new"><h3>New rates</h3><div class="panel" id="bNew"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">Unofficial estimate based on the published tier rules. Not an official TTEC bill.</p>
+</main>
+<script src="calc.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+
+// Every tier is always listed; the summary block is pushed to the bottom of the panel.
+function breakdown(r) {
+  const rows = r.lines.map((l) => l.units > 0
+    ? `<tr><td>${tierLabel(l)}</td><td>${l.units.toLocaleString()} × $${l.rate.toFixed(2)}</td><td>${fmt(l.cents)}</td></tr>`
+    : `<tr class="zero"><td>${tierLabel(l)}</td><td>–</td><td>–</td></tr>`).join("");
+  const row = (label, v, cls = "") => `<tr class="${cls}"><td colspan="2">${label}</td><td>${v}</td></tr>`;
+  const rebateLabel = `Rebate (${CONFIG.rebateRate * 100}% if bill under $${CONFIG.rebateThreshold})`;
+  return `<table><tr><th>Tier</th><th>Calc</th><th>Amount</th></tr>${rows}</table>
+    <table class="sum">
+      ${row("Energy charge", fmt(r.energy))}
+      ${row("Customer charge", fmt(r.customer))}
+      ${row("Subtotal", fmt(r.subtotal))}
+      ${row("Tax (" + CONFIG.taxRate * 100 + "%)", fmt(r.tax))}
+      ${row("Bill before rebate", fmt(r.beforeRebate))}
+      ${row(rebateLabel, r.rebate ? "−" + fmt(r.rebate) : "–", "rebate")}
+      ${row("Total", fmt(r.total), "total")}
+    </table>`;
+}
+
+function update() {
+  const raw = $("usage").value;
+  const usage = raw === "" ? NaN : parseFloat(raw);
+  const valid = usage >= 0;
+  const u = valid ? usage : 0;
+  const o = calcOld(u), n = calcNew(u);
+  $("out").classList.toggle("disabled", !valid);
+  $("rOld").textContent = valid ? fmt(o.total) : "$0.00";
+  $("rNew").textContent = valid ? fmt(n.total) : "$0.00";
+  $("rPct").textContent = valid ? ((n.total - o.total) / o.total * 100).toFixed(1) + "%" : "0.0%";
+  $("rDiff").textContent = valid ? "+" + fmt(n.total - o.total) + " per bill" : " ";
+  $("bOld").innerHTML = breakdown(o);
+  $("bNew").innerHTML = breakdown(n);
+}
+
+$("usage").addEventListener("input", update);
+update();
+</script>
+</body>
+</html>

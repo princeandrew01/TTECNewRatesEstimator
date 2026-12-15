@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTEC Bill Estimator – Rates</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="in">
+  <div class="bar">
+    <div><h1>TTEC Bill Estimator</h1><p>Compare your current bill with the proposed rate increase</p></div>
+    <label class="toggle"><input type="checkbox" id="darkToggle"> Dark mode</label>
+  </div>
+  <nav><a href="index.html">Calculator</a><a class="active" href="rates.html">Rates</a><a href="examples.html">Examples</a></nav>
+</div></header>
+<main>
+  <section class="card">
+    <h2>Rate tiers</h2>
+    <div class="grid">
+      <div class="old"><h3>Current</h3><div class="panel" id="tOld"></div></div>
+      <div class="new"><h3>New</h3><div class="panel" id="tNew"></div></div>
+    </div>
+    <p class="note" id="rules"></p>
+  </section>
+</main>
+<script src="calc.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+function tierTable(tiers) {
+  const rows = withBounds(tiers).map((t) => `<tr><td>${tierLabel(t)}</td><td>$${t.rate.toFixed(2)}</td></tr>`).join("");
+  return `<table><tr><th>Units</th><th>Rate / unit</th></tr>${rows}</table>`;
+}
+$("tOld").innerHTML = tierTable(CONFIG.current);
+$("tNew").innerHTML = tierTable(CONFIG.proposed);
+$("rules").textContent = `A $${CONFIG.customerCharge.toFixed(2)} customer charge is added to the energy charge, then ${CONFIG.taxRate * 100}% tax (rounded to 2 dp). Bills under $${CONFIG.rebateThreshold} receive a ${CONFIG.rebateRate * 100}% rebate.`;
+</script>
+</body>
+</html>
