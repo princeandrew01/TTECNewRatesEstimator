@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTEC Bill Estimator – By Amount</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="in">
+  <div class="bar">
+    <div><h1>TTEC Bill Estimator</h1><p>Compare your current bill with the proposed rate increase</p></div>
+    <label class="toggle"><input type="checkbox" id="darkToggle"> Dark mode</label>
+  </div>
+  <nav><a href="index.html">By Usage</a><a class="active" href="amount.html">By Amount</a><a href="rates.html">Rates</a><a href="examples.html">Examples</a></nav>
+</div></header>
+<main>
+  <section class="card">
+    <h2>Start from your bill</h2>
+    <p class="note" style="margin-top:-6px">Enter what your bill says and we work backwards to your usage, then apply the new rates.</p>
+    <div class="fields">
+      <div>
+        <label for="amount">Bill amount ($)</label>
+        <input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 1000" autofocus>
+      </div>
+      <div>
+        <label for="prev">Net arrears ($)</label>
+        <input id="prev" type="number" step="0.01" inputmode="decimal" placeholder="e.g. -500">
+      </div>
+    </div>
+    <p class="note">Net arrears is the balance carried on your bill: positive if you owe from before, negative if you have a credit or made a previous payment. Actual bill = bill amount − net arrears (e.g. $1,000 with arrears of −$500 → $1,500).</p>
+
+    <div id="out" class="disabled">
+      <div class="stat est">
+        <div class="l">Actual bill (amount − net arrears)</div><div class="v" id="rReal">$0.00</div>
+        <div class="s">Estimated usage: <strong id="rUsage">0</strong> units</div>
+        <div class="s warn" id="rWarn">&nbsp;</div>
+      </div>
+      <div class="results" style="margin-top:12px">
+        <div class="stat old"><div class="l">Current bill</div><div class="v" id="rOld">$0.00</div><div class="s" id="rOldDue">&nbsp;</div></div>
+        <div class="stat new"><div class="l">New bill</div><div class="v" id="rNew">$0.00</div><div class="s" id="rNewDue">&nbsp;</div></div>
+        <div class="stat inc"><div class="l">Increase</div><div class="v" id="rPct">0.0%</div><div class="s" id="rDiff">&nbsp;</div></div>
+      </div>
+      <div class="grid" style="margin-top:18px">
+        <div class="old"><h3>Current rates</h3><div class="panel" id="bOld"></div></div>
+        <div class="new"><h3>New rates</h3><div class="panel" id="bNew"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Source: <a href="https://www.guardian.co.tt/news/ttec-rate-hike-6.2.2731625.a16836fd17" target="_blank" rel="noopener">TTEC rate hike – Guardian TT</a></p>
+  <p>Unofficial estimate based on the published tier rules. Not an official TTEC bill.</p>
+</footer>
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const num = (id) => { const v = $(id).value; return v === "" ? 0 : parseFloat(v); };
+
+function update() {
+  const amount = num("amount"), arrears = num("prev");
+  const valid = $("amount").value !== "" && amount >= 0 && isFinite(arrears) && amount - arrears >= 0;
+  const real = valid ? amount - arrears : 0;
+  // Bills use whole units, so round the estimated usage.
+  const usage = valid ? Math.round(usageForTotal(CONFIG.current, real)) : 0;
+  const o = calcOld(usage), n = calcNew(usage);
+
+  $("out").classList.toggle("disabled", !valid);
+  $("rReal").textContent = fmt(toCents(real));
+  $("rUsage").textContent = usage.toLocaleString();
+  $("rWarn").textContent = valid && Math.abs(o.total - toCents(real)) > 100
+    ? "No usage matches this amount exactly (bills just under the rebate cutoff can't occur); showing the closest."
+    : " ";
+  $("rOld").textContent = fmt(o.total);
+  $("rNew").textContent = fmt(n.total);
+  $("rPct").textContent = o.total ? ((n.total - o.total) / o.total * 100).toFixed(1) + "%" : "0.0%";
+  $("rDiff").textContent = valid ? "+" + fmt(n.total - o.total) + " per bill" : " ";
+  $("rOldDue").textContent = valid ? "Amount due with net arrears: " + fmt(o.total + toCents(arrears)) : " ";
+  $("rNewDue").textContent = valid ? "Amount due with net arrears: " + fmt(n.total + toCents(arrears)) : " ";
+  $("bOld").innerHTML = breakdown(o);
+  $("bNew").innerHTML = breakdown(n);
+}
+
+$("amount").addEventListener("input", update);
+$("prev").addEventListener("input", update);
+update();
+</script>
+</body>
+</html>

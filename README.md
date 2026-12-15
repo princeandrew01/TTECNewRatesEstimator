@@ -52,7 +52,8 @@ Rates are charged per unit (kWh), tier by tier. Each tier only applies to the un
 
 ## Pages
 
-- `index.html` – calculator: enter usage, see old bill, new bill and % increase with the full calculation.
+- `index.html` – by usage: enter usage, see old bill, new bill and % increase with the full calculation.
+- `amount.html` – by amount: enter your bill amount and net arrears, which can be negative (actual bill = amount − net arrears); it works back to your usage and applies the new rates.
 - `rates.html` – the tier tables.
 - `examples.html` – typical increases from 1,500 units in steps of 500.
 

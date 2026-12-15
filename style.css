@@ -67,3 +67,9 @@ tr.total td { font-weight:700; font-size:1.05rem; border-top:2px solid var(--ink
 footer { max-width:1000px; margin:0 auto; padding:0 20px 32px; text-align:center; color:var(--muted); font-size:.85rem; }
 footer p { margin:2px 0; }
 footer a { color:var(--old); }
+
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:6px; }
+@media (max-width:600px) { .fields { grid-template-columns:1fr; } }
+.fields input[type=number] { max-width:none; }
+.stat.est .v { color:var(--ink); }
+.stat .warn { color:var(--new); }

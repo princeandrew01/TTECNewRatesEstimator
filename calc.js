@@ -39,4 +39,37 @@ function tierLabel(t) {
   return t.to === null ? `Over ${t.from.toLocaleString()}` : `${t.from.toLocaleString()} – ${t.to.toLocaleString()}`;
 }
 
-if (typeof module !== "undefined") module.exports = { calcOld, calcNew, calculate, fmt };
+// Every tier is always listed; the summary block is pushed to the bottom of the panel.
+function breakdown(r) {
+  const rows = r.lines.map((l) => l.units > 0
+    ? `<tr><td>${tierLabel(l)}</td><td>${l.units.toLocaleString()} × $${l.rate.toFixed(2)}</td><td>${fmt(l.cents)}</td></tr>`
+    : `<tr class="zero"><td>${tierLabel(l)}</td><td>–</td><td>–</td></tr>`).join("");
+  const row = (label, v, cls = "") => `<tr class="${cls}"><td colspan="2">${label}</td><td>${v}</td></tr>`;
+  const rebateLabel = `Rebate (${CONFIG.rebateRate * 100}% if bill under $${CONFIG.rebateThreshold})`;
+  return `<table><tr><th>Tier</th><th>Calc</th><th>Amount</th></tr>${rows}</table>
+    <table class="sum">
+      ${row("Energy charge", fmt(r.energy))}
+      ${row("Customer charge", fmt(r.customer))}
+      ${row("Subtotal", fmt(r.subtotal))}
+      ${row("Tax (" + CONFIG.taxRate * 100 + "%)", fmt(r.tax))}
+      ${row("Bill before rebate", fmt(r.beforeRebate))}
+      ${row(rebateLabel, r.rebate ? "−" + fmt(r.rebate) : "–", "rebate")}
+      ${row("Total", fmt(r.total), "total")}
+    </table>`;
+}
+
+// Reverse calculation: find the usage whose total bill equals `target` dollars.
+// Totals only ever go up with usage, so a binary search works. Because of the
+// rebate, some amounts just under the rebate threshold can't occur exactly;
+// the search then lands on the closest usage.
+function usageForTotal(tiers, targetDollars) {
+  const target = toCents(targetDollars);
+  let lo = 0, hi = 1e7;
+  for (let i = 0; i < 80; i++) {
+    const mid = (lo + hi) / 2;
+    if (calculate(tiers, mid).total < target) lo = mid; else hi = mid;
+  }
+  return hi;
+}
+
+if (typeof module !== "undefined") module.exports = { usageForTotal, calcOld, calcNew, calculate, fmt };

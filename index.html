@@ -13,7 +13,7 @@
     <div><h1>TTEC Bill Estimator</h1><p>Compare your current bill with the proposed rate increase</p></div>
     <label class="toggle"><input type="checkbox" id="darkToggle"> Dark mode</label>
   </div>
-  <nav><a class="active" href="index.html">Calculator</a><a href="rates.html">Rates</a><a href="examples.html">Examples</a></nav>
+  <nav><a class="active" href="index.html">By Usage</a><a href="amount.html">By Amount</a><a href="rates.html">Rates</a><a href="examples.html">Examples</a></nav>
 </div></header>
 <main>
   <section class="card">
@@ -43,25 +43,6 @@
 <script src="calc.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
-
-// Every tier is always listed; the summary block is pushed to the bottom of the panel.
-function breakdown(r) {
-  const rows = r.lines.map((l) => l.units > 0
-    ? `<tr><td>${tierLabel(l)}</td><td>${l.units.toLocaleString()} × $${l.rate.toFixed(2)}</td><td>${fmt(l.cents)}</td></tr>`
-    : `<tr class="zero"><td>${tierLabel(l)}</td><td>–</td><td>–</td></tr>`).join("");
-  const row = (label, v, cls = "") => `<tr class="${cls}"><td colspan="2">${label}</td><td>${v}</td></tr>`;
-  const rebateLabel = `Rebate (${CONFIG.rebateRate * 100}% if bill under $${CONFIG.rebateThreshold})`;
-  return `<table><tr><th>Tier</th><th>Calc</th><th>Amount</th></tr>${rows}</table>
-    <table class="sum">
-      ${row("Energy charge", fmt(r.energy))}
-      ${row("Customer charge", fmt(r.customer))}
-      ${row("Subtotal", fmt(r.subtotal))}
-      ${row("Tax (" + CONFIG.taxRate * 100 + "%)", fmt(r.tax))}
-      ${row("Bill before rebate", fmt(r.beforeRebate))}
-      ${row(rebateLabel, r.rebate ? "−" + fmt(r.rebate) : "–", "rebate")}
-      ${row("Total", fmt(r.total), "total")}
-    </table>`;
-}
 
 function update() {
   const raw = $("usage").value;
