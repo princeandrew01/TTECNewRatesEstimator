@@ -63,3 +63,7 @@ tr.total td { font-weight:700; font-size:1.05rem; border-top:2px solid var(--ink
 .sum tr:last-child td { border-bottom:none; }
 
 .note { color:var(--muted); font-size:.85rem; margin:12px 0 0; }
+
+footer { max-width:1000px; margin:0 auto; padding:0 20px 32px; text-align:center; color:var(--muted); font-size:.85rem; }
+footer p { margin:2px 0; }
+footer a { color:var(--old); }
