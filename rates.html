@@ -20,8 +20,8 @@
   <section class="card">
     <h2>Rate tiers</h2>
     <div class="grid">
-      <div class="old"><h3>Current</h3><div class="panel" id="tOld"></div></div>
-      <div class="new"><h3>New</h3><div class="panel" id="tNew"></div></div>
+      <div class="old"><h3>Current rates (taxed)</h3><div class="panel" id="tOld"></div></div>
+      <div class="new"><h3>New electricity surcharge (not taxed)</h3><div class="panel" id="tNew"></div></div>
     </div>
     <p class="note" id="rules"></p>
   </section>
@@ -39,8 +39,8 @@ function tierTable(tiers) {
   return `<table><tr><th>Units</th><th>Rate / unit</th></tr>${rows}</table>`;
 }
 $("tOld").innerHTML = tierTable(CONFIG.current);
-$("tNew").innerHTML = tierTable(CONFIG.proposed);
-$("rules").textContent = `A $${CONFIG.customerCharge.toFixed(2)} customer charge is added to the energy charge, then ${CONFIG.taxRate * 100}% tax (rounded to 2 dp). Bills under $${CONFIG.rebateThreshold} receive a ${CONFIG.rebateRate * 100}% rebate.`;
+$("tNew").innerHTML = tierTable(CONFIG.surcharge);
+$("rules").textContent = `A $${CONFIG.customerCharge.toFixed(2)} customer charge is added to the energy charge, then ${CONFIG.taxRate * 100}% tax (rounded to 2 dp). Bills under $${CONFIG.rebateThreshold} receive a ${CONFIG.rebateRate * 100}% rebate. The new electricity surcharge is then added on top of that bill with no tax: new bill = current bill + surcharge.`;
 </script>
 </body>
 </html>

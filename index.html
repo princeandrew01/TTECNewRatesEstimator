@@ -20,12 +20,14 @@
   <section class="card">
     <h2>Enter your consumption</h2>
     <label for="usage">Usage (units / kWh)</label>
-    <input id="usage" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 2000" autofocus>
+    <input id="usage" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 2000" data-persist autofocus>
+    <button type="button" class="clear" data-clear>Clear</button>
 
     <div id="out" class="disabled">
       <div class="results">
         <div class="stat old"><div class="l">Current bill</div><div class="v" id="rOld">$0.00</div><div class="s">&nbsp;</div></div>
-        <div class="stat new"><div class="l">New bill</div><div class="v" id="rNew">$0.00</div><div class="s">&nbsp;</div></div>
+        <div class="stat sur"><div class="l">Surcharge</div><div class="v" id="rSurcharge">$0.00</div><div class="s">Not taxed</div></div>
+        <div class="stat new"><div class="l">New bill</div><div class="v" id="rNew">$0.00</div><div class="s">Current + surcharge</div></div>
         <div class="stat inc"><div class="l">Increase</div><div class="v" id="rPct">0.0%</div><div class="s" id="rDiff">&nbsp;</div></div>
       </div>
       <div class="grid" style="margin-top:18px">
@@ -54,6 +56,7 @@ function update() {
   $("out").classList.toggle("disabled", !valid);
   $("rOld").textContent = valid ? fmt(o.total) : "$0.00";
   $("rNew").textContent = valid ? fmt(n.total) : "$0.00";
+  $("rSurcharge").textContent = valid ? fmt(n.surcharge) : "$0.00";
   $("rPct").textContent = valid ? ((n.total - o.total) / o.total * 100).toFixed(1) + "%" : "0.0%";
   $("rDiff").textContent = valid ? "+" + fmt(n.total - o.total) + " per bill" : " ";
   $("bOld").innerHTML = breakdown(o);
